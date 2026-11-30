@@ -11,7 +11,7 @@ A macOS app for simulating your iPhone's GPS location during development: hold a
 - **Speed**: running pace (min:sec per km) or km/h, with presets from walking to driving. Speed accuracy was measured on a real phone (5'01"/km against a 5'00" target).
 - **Pause, resume, stop**: stopping restores the phone's real GPS.
 - **Search**: places worldwide (OpenStreetMap) plus Apple Maps.
-- **Route library**: save routes, import and export GPX, generate a standard 400 m track.
+- **Route library**: save routes, import and export GPX, generate a standard 400 m track, and load built-in example routes (Central Park, Tokyo Imperial Palace, Hyde Park, Golden Gate Bridge, West Lake, the Bund).
 - **China map offset**: converts between the GCJ-02 map coordinates used in mainland China and real GPS (WGS-84).
 - **Languages**: Traditional Chinese, Simplified Chinese, English.
 - **Setup guide**: checks Xcode, the phone connection and Developer Mode, and explains each fix.
@@ -45,7 +45,7 @@ For development and testing only. Don't use it with games, check-ins, fitness ch
 
 LocationPilot 是一個 macOS App，用來在開發時模擬 iPhone 的 GPS 位置：可以定在某一點，也可以沿著你在地圖上畫的路線、用指定的配速移動。
 
-**功能**：定點；畫路線（拖動、刪除任意點、閉合繞圈）；配速或時速；暫停、繼續、停止並恢復真實定位；全球地點搜尋；路線庫與 GPX 匯入匯出；400 米跑道產生器；中國地圖 GCJ-02 座標校正；繁體中文、簡體中文、英文介面；首次使用設定指南。
+**功能**：定點；畫路線（拖動、刪除任意點、閉合繞圈）；配速或時速；暫停、繼續、停止並恢復真實定位；全球地點搜尋；路線庫與 GPX 匯入匯出；400 米跑道產生器；內建範例路線；中國地圖 GCJ-02 座標校正；繁體中文、簡體中文、英文介面；首次使用設定指南。
 
 **需求**：macOS 14 以上並**安裝 Xcode**（不用打開）；iOS 17 以上的 iPhone，開啟**開發者模式**，用 USB 連接並信任這部電腦。
 
