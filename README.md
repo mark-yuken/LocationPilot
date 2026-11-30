@@ -21,10 +21,16 @@ A macOS app for simulating your iPhone's GPS location during development: hold a
 - macOS 14 or later, with **Xcode installed** (the app uses Xcode's `devicectl` tool; Xcode doesn't need to be open).
 - An iPhone with iOS 17 or later, **Developer Mode** on, connected by USB (or paired over Wi-Fi) and trusted.
 
+## Download
+
+Get `LocationPilot-1.0-macOS.zip` from [Releases](https://github.com/mark-yuken/LocationPilot/releases/latest), unzip it and move `LocationPilot.app` to Applications. It runs on both Apple silicon and Intel Macs.
+
+The app isn't notarized, so the first time macOS will say it can't verify the developer. Right-click the app, choose **Open**, then click **Open** again. If that option is missing, go to System Settings → Privacy & Security and click **Open Anyway**.
+
 ## Build and install
 
 ```bash
-git clone <this repo>
+git clone https://github.com/mark-yuken/LocationPilot.git
 cd LocationPilot
 ./tools/install.sh
 ```
@@ -49,6 +55,8 @@ LocationPilot 是一個 macOS App，用來在開發時模擬 iPhone 的 GPS 位�
 
 **需求**：macOS 14 以上並**安裝 Xcode**（不用打開）；iOS 17 以上的 iPhone，開啟**開發者模式**，用 USB 連接並信任這部電腦。
 
-**安裝**：在專案資料夾執行 `./tools/install.sh`，會編譯並安裝到「應用程式」。
+**下載**：到 [Releases](https://github.com/mark-yuken/LocationPilot/releases/latest) 下載 `LocationPilot-1.0-macOS.zip`，解壓後把 App 拖到「應用程式」。App 沒有經過 Apple 公證，第一次打開時請按右鍵 →「打開」；如果沒有這個選項，到「系統設定 → 隱私權與安全性」按「仍要打開」。
+
+**自行編譯**：在專案資料夾執行 `./tools/install.sh`，會編譯並安裝到「應用程式」。
 
 **免責聲明**：僅供開發與測試使用。請勿用於遊戲、打卡、校園跑等需要真實位置的服務，這可能違反其使用條款，後果由使用者自行承擔。
