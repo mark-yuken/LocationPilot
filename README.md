@@ -1,0 +1,54 @@
+# LocationPilot
+
+A macOS app for simulating your iPhone's GPS location during development: hold a fixed point, or move along a route you draw on a map at a pace you choose.
+
+[中文說明](#中文說明)
+
+## Features
+
+- **Fixed point**: click the map or enter coordinates, and the phone stays there.
+- **Routes**: click to add waypoints, drag them to adjust, select and delete any point; optional closed loops with multiple laps.
+- **Speed**: running pace (min:sec per km) or km/h, with presets from walking to driving. Speed accuracy was measured on a real phone (5'01"/km against a 5'00" target).
+- **Pause, resume, stop**: stopping restores the phone's real GPS.
+- **Search**: places worldwide (OpenStreetMap) plus Apple Maps.
+- **Route library**: save routes, import and export GPX, generate a standard 400 m track.
+- **China map offset**: converts between the GCJ-02 map coordinates used in mainland China and real GPS (WGS-84).
+- **Languages**: Traditional Chinese, Simplified Chinese, English.
+- **Setup guide**: checks Xcode, the phone connection and Developer Mode, and explains each fix.
+
+## Requirements
+
+- macOS 14 or later, with **Xcode installed** (the app uses Xcode's `devicectl` tool; Xcode doesn't need to be open).
+- An iPhone with iOS 17 or later, **Developer Mode** on, connected by USB (or paired over Wi-Fi) and trusted.
+
+## Build and install
+
+```bash
+git clone <this repo>
+cd LocationPilot
+./tools/install.sh
+```
+
+The script builds a Release version and copies it to `/Applications`. The app is signed ad hoc for local use; to share a prebuilt app, sign and notarize it with your own Developer ID.
+
+## How it works
+
+The app calls `xcrun devicectl device simulate location` to set a coordinate, run a route, or clear the simulation. `devicectl` advances at most one waypoint per second, so routes are resampled to one point per second of travel at the chosen speed.
+
+## Disclaimer
+
+For development and testing only. Don't use it with games, check-ins, fitness challenges or any service that relies on your real location; that may break their terms of use. You are responsible for how you use it.
+
+---
+
+## 中文說明
+
+LocationPilot 是一個 macOS App，用來在開發時模擬 iPhone 的 GPS 位置：可以定在某一點，也可以沿著你在地圖上畫的路線、用指定的配速移動。
+
+**功能**：定點；畫路線（拖動、刪除任意點、閉合繞圈）；配速或時速；暫停、繼續、停止並恢復真實定位；全球地點搜尋；路線庫與 GPX 匯入匯出；400 米跑道產生器；中國地圖 GCJ-02 座標校正；繁體中文、簡體中文、英文介面；首次使用設定指南。
+
+**需求**：macOS 14 以上並**安裝 Xcode**（不用打開）；iOS 17 以上的 iPhone，開啟**開發者模式**，用 USB 連接並信任這部電腦。
+
+**安裝**：在專案資料夾執行 `./tools/install.sh`，會編譯並安裝到「應用程式」。
+
+**免責聲明**：僅供開發與測試使用。請勿用於遊戲、打卡、校園跑等需要真實位置的服務，這可能違反其使用條款，後果由使用者自行承擔。
