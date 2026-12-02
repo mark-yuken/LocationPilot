@@ -85,7 +85,8 @@ enum DeviceControl {
     static let companionBundleID = "local.trackrun.TrackRun"
 
     /// 從伴侶 App 的日誌讀出最近一次「真實」GPS 位置（不是模擬的）
-    static func lastRealLocation(device: String) async -> GeoPoint? {
+    /// notBefore：比這個時間更舊的定位不採用
+    static func lastRealLocation(device: String, notBefore: Date) async -> GeoPoint? {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("lp-log-\(UUID().uuidString).csv")
         defer { try? FileManager.default.removeItem(at: file) }
         let r = await run(["devicectl", "device", "copy", "from", "--device", device,
@@ -96,7 +97,10 @@ enum DeviceControl {
         var fallback: GeoPoint?
         for line in text.split(separator: "\n").reversed() {
             let f = line.split(separator: ",").map(String.init)
-            guard f.count >= 8, f[7] == "0", let lat = Double(f[2]), let lon = Double(f[3]),
+            guard f.count >= 8, let ts = Double(f[1]) else { continue }
+            // 日誌按時間排列，從最新往回讀；讀到太舊的就不用再找了
+            if Date(timeIntervalSince1970: ts) < notBefore { break }
+            guard f[7] == "0", let lat = Double(f[2]), let lon = Double(f[3]),
                   let acc = Double(f[5]), acc >= 0 else { continue }
             let p = GeoPoint(lat: lat, lon: lon)
             if acc <= 200 { return p }

@@ -61,7 +61,11 @@ final class AppModel {
     var satellite = false
 
     // 狀態
-    var state: RunState = .idle
+    var state: RunState = .idle {
+        didSet { if oldValue == .idle && state != .idle { simStartedAt = Date() } }
+    }
+    /// 這次模擬開始的時間；停止時只接受這之前不久的真實定位，避免跳回很久以前的位置
+    private var simStartedAt: Date?
     var now = Date()
     var message = ""
     var busy = false
@@ -305,10 +309,13 @@ final class AppModel {
         message = L("正在恢復真實定位…")
         // 手機靜止時 iOS 很久才會重新取得 GPS，App 會一直顯示最後的模擬座標。
         // 所以先把手機移到最近一次的真實位置，再解除模擬，App 就能立刻顯示正確位置。
-        let real = await DeviceControl.lastRealLocation(device: id)
+        // 只接受模擬開始前 10 分鐘內的真實定位；更舊的位置（例如幾天前）不可信，直接解除模擬
+        let since = (simStartedAt ?? Date()).addingTimeInterval(-600)
+        let real = await DeviceControl.lastRealLocation(device: id, notBefore: since)
         if let real { _ = await DeviceControl.setLocation(real, device: id) }
         let r = await DeviceControl.clear(device: id)
         state = .idle
+        simStartedAt = nil
         guard r.ok else { message = L("停止時出錯：%@", "\(r.output)"); return }
         if real != nil {
             message = L("已停止，手機已回到真實位置")
