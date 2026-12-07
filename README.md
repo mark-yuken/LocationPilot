@@ -1,8 +1,22 @@
 # LocationPilot
 
+[![Release](https://img.shields.io/github/v/release/mark-yuken/LocationPilot)](https://github.com/mark-yuken/LocationPilot/releases/latest)
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
+![iOS 17+](https://img.shields.io/badge/iOS-17%2B-black?logo=apple)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A macOS app for simulating your iPhone's GPS location during development: hold a fixed point, or move along a route you draw on a map at a pace you choose.
 
-[中文說明](#中文說明)
+**[Download the latest release](https://github.com/mark-yuken/LocationPilot/releases/latest)** · [中文說明](#中文說明)
+
+## Why LocationPilot
+
+- **Uses Apple's own tooling.** It drives `xcrun devicectl`, the tool that ships with Xcode. No jailbreak, no helper app on the phone, no third-party device drivers or Python packages.
+- **Works with iOS 17 and later**, over USB or Wi-Fi pairing, including the newest iOS releases that Xcode supports.
+- **Realistic movement for testing.** Routes are resampled to one point per second at the speed you set, so a 5:00 /km pace really runs at 5:00 /km (measured on a real phone: 5:01).
+- **Native SwiftUI app.** Small, fast, open source (MIT), no account and no tracking.
+
+Useful for testing location-based features: geofences, maps and navigation, run and ride tracking, delivery and ride-hailing flows, region-specific content.
 
 ## Features
 
