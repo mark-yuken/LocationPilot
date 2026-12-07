@@ -9,6 +9,8 @@ A macOS app for simulating your iPhone's GPS location during development: hold a
 
 **[Download the latest release](https://github.com/mark-yuken/LocationPilot/releases/latest)** · [中文說明](#中文說明)
 
+![LocationPilot running a loop in Central Park on the Mac (left) while the iPhone's Apple Maps follows it (right), sped up 6×](docs/demo.gif)
+
 ## Why LocationPilot
 
 - **Uses Apple's own tooling.** It drives `xcrun devicectl`, the tool that ships with Xcode. No jailbreak, no helper app on the phone, no third-party device drivers or Python packages.
@@ -29,6 +31,8 @@ Useful for testing location-based features: geofences, maps and navigation, run 
 - **China map offset**: converts between the GCJ-02 map coordinates used in mainland China and real GPS (WGS-84).
 - **Languages**: Traditional Chinese, Simplified Chinese, English.
 - **Setup guide**: checks Xcode, the phone connection and Developer Mode, and explains each fix.
+
+<img src="docs/screenshot.png" alt="LocationPilot main window with a route drawn in Central Park" width="800">
 
 ## Requirements
 
@@ -64,6 +68,8 @@ For development and testing only. Don't use it with games, check-ins, fitness ch
 ## 中文說明
 
 LocationPilot 是一個 macOS App，用來在開發時模擬 iPhone 的 GPS 位置：可以定在某一點，也可以沿著你在地圖上畫的路線、用指定的配速移動。
+
+![示範：Mac 上沿中央公園路線移動，iPhone 的 Apple 地圖同步跟著走](docs/demo.gif)
 
 **功能**：定點；畫路線（拖動、刪除任意點、閉合繞圈）；配速或時速；暫停、繼續、停止並恢復真實定位；全球地點搜尋；路線庫與 GPX 匯入匯出；400 米跑道產生器；內建範例路線；中國地圖 GCJ-02 座標校正；繁體中文、簡體中文、英文介面；首次使用設定指南。
 
